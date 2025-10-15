@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio - Nur Ahmad Maulana</title>
+  <style>
+    :root {
+      --bg-dark: #0e0e0e;
+      --bg-light: #f5f5f5;
+      --primary: #1e90ff;
+      --text-light: #fff;
+      --text-dark: #222;
+      --gray: #b5b5b5;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      overflow-x: hidden;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(20, 20, 20, 0.9);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 70px;
+      z-index: 1000;
+      box-shadow: 0 1px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: var(--text-light);
+      text-decoration: none;
+      margin-left: 25px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    section {
+      padding: 100px 10%;
+      min-height: 100vh;
+    }
+
+    /* HOME */
+    #home {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .home-text {
+      flex: 1;
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    .home-text h2 {
+      font-size: 2.8rem;
+      color: var(--text-light);
+      margin-bottom: 10px;
+    }
+
+    .home-text p {
+      max-width: 600px;
+      font-size: 1.1rem;
+      color: var(--gray);
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 25px;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #0073e6;
+      transform: scale(1.05);
+    }
+
+    .home-photo {
+      flex: 1;
+      text-align: center;
+      animation: fadeIn 1.5s ease forwards;
+    }
+
+    .home-photo img {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid var(--primary);
+      box-shadow: 0 0 25px rgba(30, 144, 255, 0.4);
+      transition: 0.4s;
+    }
+
+    .home-photo img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 40px rgba(30, 144, 255, 0.6);
+    }
+
+    /* ABOUT */
+    #about {
+      background: var(--bg-light);
+      color: var(--text-dark);
+      border-radius: 25px;
+      margin-top: 60px;
+      text-align: center;
+      padding: 80px 10%;
+    }
+
+    #about h2 {
+      color: var(--primary);
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+
+    #about p {
+      max-width: 750px;
+      margin: auto;
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+
+    /* SKILLS */
+    #skills {
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    #skills h2 {
+      color: var(--primary);
+      font-size: 2rem;
+      margin-bottom: 30px;
+    }
+
+    .skills-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .skill {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px 30px;
+      border-radius: 20px;
+      min-width: 160px;
+      transition: 0.3s;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .skill:hover {
+      transform: translateY(-6px);
+      background: rgba(255, 255, 255, 0.2);
+      border-color: var(--primary);
+    }
+
+    /* PORTFOLIO */
+    #portfolio {
+      background: var(--bg-light);
+      color: var(--text-dark);
+      border-radius: 25px;
+      margin-top: 60px;
+      text-align: center;
+      padding: 80px 10%;
+    }
+
+    #portfolio h2 {
+      color: var(--primary);
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+
+    .project {
+      color: #555;
+      font-size: 1.1rem;
+    }
+
+    /* CONTACT */
+    #contact {
+      text-align: center;
+      margin-top: 80px;
+      padding-bottom: 100px;
+    }
+
+    #contact h2 {
+      color: var(--primary);
+      font-size: 2rem;
+    }
+
+    form {
+      margin-top: 20px;
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 20px;
+    }
+
+    form input, form textarea {
+      display: block;
+      width: 300px;
+      margin: 10px auto;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    form button {
+      background: var(--primary);
+      border: none;
+      color: #fff;
+      padding: 10px 25px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    form button:hover {
+      background: #0073e6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: rgba(0, 0, 0, 0.8);
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 900px) {
+      header {
+        flex-direction: column;
+        padding: 20px;
+      }
+
+      #home {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+
+      .home-photo img {
+        width: 220px;
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Nur Ahmad Maulana</h1>
+    <nav>
+      <a href="#home">Beranda</a>
+      <a href="#about">Tentang</a>
+      <a href="#skills">Keahlian</a>
+      <a href="#portfolio">Portofolio</a>
+      <a href="#contact">Kontak</a>
+    </nav>
+  </header>
+
+  <section id="home">
+    <div class="home-text">
+      <h2>Halo, Saya <span style="color: var(--primary);">Nur Ahmad Maulana</span></h2>
+      <p>Saya adalah pelajar SMK jurusan <b>Teknik Komputer dan Jaringan</b> dengan kemampuan dalam instalasi jaringan WiFi dan minat dalam desain grafis menggunakan <b>Canva</b> dan sedikit <b>Adobe</b>. Saya suka bekerja sama, berkomunikasi dengan baik, serta selalu disiplin dalam belajar dan bekerja.</p>
+      <a href="#about" class="btn">Tentang Saya</a>
+    </div>
+
+    <div class="home-photo">
+      <img src="3b06ad9f-6f14-442c-8c7c-bba497b09a97.png" alt="Foto Nur Ahmad Maulana">
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>Tentang Saya</h2>
+    <p>Saya adalah peserta didik di bidang Teknik Komputer dan Jaringan. Saya memiliki pengalaman dasar dalam instalasi jaringan WiFi, serta tertarik pada dunia desain grafis. Aplikasi utama yang saya gunakan adalah <b>Canva</b> untuk menghasilkan desain yang menarik dan kreatif, serta <b>Adobe</b> sebagai pelengkap untuk hasil yang lebih profesional. Saya juga dikenal memiliki kemampuan komunikasi yang baik, mampu bekerja sama, berpikir kreatif, dan disiplin dalam setiap pekerjaan.</p>
+  </section>
+
+  <section id="skills">
+    <h2>Keahlian</h2>
+    <div class="skills-container">
+      <div class="skill">Instalasi Jaringan WiFi</div>
+      <div class="skill">Desain Grafis (Canva & Adobe)</div>
+      <div class="skill">Komunikasi Efektif</div>
+      <div class="skill">Kreatif dan Disiplin</div>
+      <div class="skill">Kerja Sama Tim</div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <h2>Portofolio</h2>
+    <p class="project">✨ Belum ada proyek yang dipublikasikan, namun saya terus mengembangkan keterampilan dan karya saya!</p>
+  </section>
+
+  <section id="contact">
+    <h2>Kontak</h2>
+    <p>Hubungi saya melalui formulir di bawah ini:</p>
+    <form>
+      <input type="text" placeholder="Nama" required>
+      <input type="email" placeholder="Email" required>
+      <textarea rows="4" placeholder="Pesan"></textarea>
+      <button type="submit">Kirim</button>
+    </form>
+  </section>
+
+  <footer>
+    © 2025 Nur Ahmad Maulana | Dibuat dengan semangat dan kreativitas 💡
+  </footer>
+</body>
+</html>
